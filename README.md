@@ -46,7 +46,7 @@ See [Architecture](docs/ARCHITECTURE.md) and [Customisation](docs/CUSTOMIZATION.
 Requirements: Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/ShynRdi/llm-service-template.git
 cd llm-service-template
 cp .env.example .env
 ```
@@ -108,6 +108,16 @@ Example response:
   }
 }
 ```
+
+## Customising the task
+
+This template does not hard-code a system prompt.
+
+The task is defined by the `messages` sent to `POST /v1/generate`.
+Change the `system` message to turn the same service into a summarisation,
+classification, extraction, rewriting or question-answering API.
+
+No agent framework or code change is required for prompt-only use cases.
 
 ## Authentication
 
