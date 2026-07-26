@@ -1,5 +1,5 @@
 from collections.abc import AsyncIterator
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import MagicMock
 
 import pytest
 from fastapi import FastAPI
@@ -12,6 +12,7 @@ from app.main import create_app
 @pytest.fixture
 def settings() -> Settings:
     return Settings(
+        _env_file=None,
         app_env="test",
         log_json=False,
         llm_readiness_check_enabled=False,

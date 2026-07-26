@@ -3,14 +3,18 @@ import time
 import uuid
 
 from fastapi import FastAPI, Request
-from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.responses import Response
 
 logger = logging.getLogger("llm_service.request")
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
-    async def dispatch(self, request: Request, call_next: object) -> Response:
+    async def dispatch(
+        self,
+        request: Request,
+        call_next: RequestResponseEndpoint,
+    ) -> Response:
         incoming_id = request.headers.get("X-Request-ID", "")
         try:
             request_id = str(uuid.UUID(incoming_id))
@@ -22,7 +26,7 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
         status_code = 500
 
         try:
-            response = await call_next(request)  # type: ignore[misc]
+            response = await call_next(request)
             status_code = response.status_code
             response.headers["X-Request-ID"] = request_id
             return response

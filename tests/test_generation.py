@@ -9,9 +9,7 @@ async def test_generate_success(
     client: AsyncClient,
     mocked_completion: MagicMock,
 ) -> None:
-    app.state.llm_client.client.chat.completions.create = AsyncMock(
-        return_value=mocked_completion
-    )
+    app.state.llm_client.client.chat.completions.create = AsyncMock(return_value=mocked_completion)
     response = await client.post(
         "/v1/generate",
         json={"messages": [{"role": "user", "content": "Hello"}]},
