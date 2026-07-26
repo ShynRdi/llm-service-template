@@ -1,14 +1,12 @@
-curl -X POST http://localhost:8000/v1/generate \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "messages": [
-      {
-        "role": "system",
-        "content": "Summarise the supplied text in three concise bullet points."
-      },
-      {
-        "role": "user",
-        "content": "Your long text goes here."
-      }
-    ]
-  }'
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Summarise the supplied text in three concise bullet points."
+    },
+    {
+      "role": "user",
+      "content": "Your long text goes here."
+    }
+  ]
+}

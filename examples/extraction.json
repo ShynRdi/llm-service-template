@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Extract name, email and company. Return valid JSON only."
+    },
+    {
+      "role": "user",
+      "content": "Sara works at Example Corp. Her email is sara@example.com."
+    }
+  ]
+}
