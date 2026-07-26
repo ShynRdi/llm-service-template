@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Classify the sentiment as positive, neutral or negative. Return only the label."
+    },
+    {
+      "role": "user",
+      "content": "The product arrived early and works perfectly."
+    }
+  ]
+}
