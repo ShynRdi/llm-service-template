@@ -1,0 +1,8 @@
+LLM Service Template
+Copyright (c) 2026 Shayan Radi
+
+This project provides compatibility with APIs that implement OpenAI-style
+interfaces. It is independent and is not affiliated with, endorsed by, or
+sponsored by OpenAI or any model provider.
+
+Third-party dependencies remain subject to their respective licences.
