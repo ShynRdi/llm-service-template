@@ -1,7 +1,9 @@
 import asyncio
 import logging
+from typing import cast
 
 from openai import APIConnectionError, APIStatusError, APITimeoutError, BadRequestError
+from openai.types.chat import ChatCompletionMessageParam
 from starlette import status
 
 from app.clients.openai_compatible import OpenAICompatibleClient
@@ -48,7 +50,10 @@ class GenerationService:
             async with self.semaphore:
                 response = await self.client.client.chat.completions.create(
                     model=self.settings.llm_model,
-                    messages=[message.model_dump() for message in payload.messages],
+                    messages=[
+                        cast(ChatCompletionMessageParam, message.model_dump())
+                        for message in payload.messages
+                    ],
                     temperature=(
                         payload.temperature
                         if payload.temperature is not None

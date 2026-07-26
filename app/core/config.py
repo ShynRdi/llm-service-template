@@ -1,8 +1,9 @@
+import json
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -39,14 +40,25 @@ class Settings(BaseSettings):
 
     api_key_auth_enabled: bool = False
     service_api_key: str = "change-this-service-key"
-    cors_allow_origins: list[str] = ["http://localhost:3000", "http://localhost:5173"]
+    cors_allow_origins: Annotated[list[str], NoDecode] = Field(
+        default_factory=lambda: ["http://localhost:3000", "http://localhost:5173"]
+    )
 
     @field_validator("cors_allow_origins", mode="before")
     @classmethod
     def parse_origins(cls, value: object) -> object:
-        if isinstance(value, str):
-            return [origin.strip() for origin in value.split(",") if origin.strip()]
-        return value
+        if not isinstance(value, str):
+            return value
+
+        value = value.strip()
+        if not value:
+            return []
+        if value.startswith("["):
+            decoded = json.loads(value)
+            if not isinstance(decoded, list):
+                raise ValueError("CORS_ALLOW_ORIGINS JSON value must be an array.")
+            return decoded
+        return [origin.strip() for origin in value.split(",") if origin.strip()]
 
 
 @lru_cache

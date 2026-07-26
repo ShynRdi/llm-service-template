@@ -11,7 +11,11 @@ router = APIRouter(prefix="/v1", tags=["generation"])
     "/generate",
     response_model=GenerateResponse,
     dependencies=[Depends(require_api_key)],
-    responses={400: {"model": ErrorResponse}, 401: {"model": ErrorResponse}, 502: {"model": ErrorResponse}},
+    responses={
+        400: {"model": ErrorResponse},
+        401: {"model": ErrorResponse},
+        502: {"model": ErrorResponse},
+    },
 )
 async def generate(
     payload: GenerateRequest,
